@@ -21,7 +21,7 @@
 
 ---
 
-## 3-2. Lua 문법 매핑표 (14행)
+## 3-2. Lua 문법 매핑표 (15행)
 
 | Lua 문법 요소 | 위치 (`파일:줄`) | 왜 이 문법을 썼나 (대안과 비교) |
 |---|---|---|
@@ -38,7 +38,8 @@
 | 메타테이블 단일 상속 (`class(EnemyModel)`) | `project/src/models/class.lua:18-22`, `project/src/models/TankEnemy.lua:7`, `project/src/models/SniperEnemy.lua:7` | `TankEnemy`/`SniperEnemy`의 메타테이블 `mt.__index = EnemyModel`로 연결해 `hit`, `update`, `centerX` 같은 공통 메서드를 중복 작성하지 않고 공유 |
 | 함수 테이블 디스패치 (Factory / State 테이블) | `project/src/models/EnemyFactory.lua:16-29`, `project/src/models/EnemyAI.lua:85-90` | 긴 `if/elseif` 분기 대신 문자열 키 → 함수 테이블(`REGISTRY[kind]`, `STATES[aiState]`)로 O(1) 조회·확장(예약어 키는 `["return"]`으로 안전하게 표기) |
 | `pcall` 기반 안전 역직렬화 + 기본값 복구 | `project/src/models/HighScoreModel.lua:23-83`, `project/src/main.lua:18-28` | `parseStrict`가 형식 위반·음수·`nan`/`inf`·누락 필드에 대해 `error()`를 던지고, `HighScoreModel.deserialize`가 `pcall(parseStrict, text)`로 포착해 크래시 없이 `{ bestScore = 0, plays = 0 }`으로 복구 |
-| 삼각·지수 함수(`math.atan2`/`sin`/`exp`) + 모듈로 각도 정규화 | `project/src/models/homing.lua:43-71` | 직선 보간(`steer`) 대신 `wrapPi`로 `(-π, π]` 최단 회전각을 구하고 `amp * sin(freq * age + phase) * exp(-damp * age)` 감쇠 사인파를 더해 초반 S자 사행 후 목표에 수렴하는 트윈 유도탄을 구현 |
+| 삼각·지수 함수(`math.atan2`/`sin`/`exp`) + 모듈로 각도 정규화 + 버전 호환 폴백(`or`) | `project/src/models/homing.lua:42-71` | `local atan2 = math.atan2 or math.atan`으로 Lua 5.1/LuaJIT과 5.3/5.4 모두 호환되게 처리하고, `wrapPi`와 `amp * sin(freq * age + phase) * exp(-damp * age)` 감쇠 사인파를 더해 트윈 유도탄 사행을 구현 |
+| 덕 타이핑 인터페이스 위임 합성 (Decorator 가산 메뉴) | `project/src/models/WeaponDecorator.lua:12-78` | Lua의 테이블 메서드 위임(`self.inner:cooldown()`, `self.inner:fire()`)으로 `BaseWeapon`·`SpreadDecorator`·`RapidDecorator`를 조합해 상속 클래스 폭발(`2^n`)과 `if` 분기 중복을 제거 |
 
 ---
 

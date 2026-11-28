@@ -6,7 +6,7 @@ local class = require("class")
 local BulletModel = require("BulletModel")
 
 local BossModel = class()
-
+local atan2 = math.atan2 or math.atan
 local SPEED = 70
 local RAGE_SPEED_MULT = 1.6
 local FIRE_INTERVAL = 1.2
@@ -97,7 +97,7 @@ function BossModel:update(dt, width, out, playerX)
     end
     if self.enraged then
       local aimX = playerX or cx
-      local base = math.atan2(600, aimX - cx)
+      local base = atan2(600, aimX - cx)
       for i = 0, FAN_COUNT - 1 do
         local offset = ((i / (FAN_COUNT - 1)) - 0.5) * FAN_SPREAD
         local a = base + offset

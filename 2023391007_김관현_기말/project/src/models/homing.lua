@@ -39,7 +39,7 @@ end
 local PI = math.pi
 local TWO_PI = PI * 2
 local DEFAULT_OPTS = {}
-
+local atan2 = math.atan2 or math.atan
 --- 각도를 (-pi, pi] 범위로 정규화한다.
 function homing.wrapPi(angle)
   local a = (angle + PI) % TWO_PI
@@ -59,8 +59,8 @@ function homing.steerWave(b, tx, ty, speed, dt, opts)
   local damp = opts.damp or 2.2
 
   b.age = (b.age or 0) + dt
-  local cur = math.atan2(b.vy, b.vx)
-  local target = math.atan2(ty - b.y, tx - b.x)
+  local cur = atan2(b.vy, b.vx)
+  local target = atan2(ty - b.y, tx - b.x)
   local diff = homing.wrapPi(target - cur)
   local maxStep = maxTurnRate * dt
   local turn = math.max(-maxStep, math.min(maxStep, diff))

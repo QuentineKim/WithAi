@@ -15,8 +15,8 @@
   project/
     src/      ← main.lua, conf.lua, waves.txt, models/, views/, controllers/, scenes/
     tests/    ← helper.lua, layer_check.lua, phase_test.lua, scene_test.lua, wave_parser_test.lua, enemy_factory_test.lua, enemy_ai_test.lua, achievement_test.lua, highscore_test.lua, homing_test.lua, powerup_graze_test.lua, boss_enrage_test.lua
-  docs/       ← waves_format.md, git_log.txt, report_게임시스템설계.md, report_게임인공지능.md
-  worklogs/   ← 001~008 세션별 로그, 999_retrospective.md
+  docs/       ← waves_format.md, git_log.txt, student-guide-workflow.md, report_게임시스템설계.md, report_게임인공지능.md
+  worklogs/   ← 001~009 세션별 로그, 999_retrospective.md
 ```
 
 ## 3. 테스트 및 정적 검사 실행

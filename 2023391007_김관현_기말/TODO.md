@@ -53,7 +53,7 @@
 - [x] **"AI가 틀렸고 내가 잡았다" 정식 양식 2건 정리**
   - [x] 게임시스템설계(Lua 함정) 1건 (`003` `WaveParser.lua:78`의 `math.huge` 통과 버그 정식 양식 정리)
   - [x] 게임인공지능(구조·패턴 문제) 1건 (`004` `GameModel.lua:238` `takeDamage`→`hit` 정적 계약 충돌 정식 양식 정리)
-- [ ] **경계 위반 거절 1건 이상** — `layer_check` 출력 **원문** + 거절 이유 + 고친 프롬프트 (R6 또는 R7 세션에서 기록 확보 권장)
+- [x] **경계 위반 거절 1건 이상** — `layer_check` 출력 **원문** + 거절 이유 + 고친 프롬프트 (`009`에 R6 `HighScoreModel` 경계 위반 재현·거절·복구 원문 기록 완료)
 - [x] **명세 기반 프롬프트 1건** — README·계약 문서(`docs/waves_format.md`)·테스트(`wave_parser_test.lua`) 첨부 비교 기록 (`003` 정리)
 - [x] **최종 회고 작성**: `worklogs/999_retrospective.md` (공통 명세 4-3 양식 준수)
 

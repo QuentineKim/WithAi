@@ -21,7 +21,7 @@
 - **바꾼 점**: 직후 `002`에서 학생 가이드(`docs/ai/prompt-engineering-guide-student.md`)를 상시 규칙 파일(`.agents/rules/student-guide-workflow.md`)로 고정해 **"계획 먼저·승인 대기 → TDD 실패 확인 → 구현 → `test-runner`+`lua-reviewer` 검증"**을 강제했고, 마지막 `008`에서는 수정 허용/금지 파일과 Lua 5.1/MVC 제약을 모두 담은 6요소 프롬프트로 전환했다.
 
 ## 직접 만든 스킬 / 규칙 (권장): 파일 경로, 적용 전후 차이
-- **파일 경로**: `.agents/rules/student-guide-workflow.md` (기존 `.agents/rules/project-core.md`, `AGENTS.md`와 함께 매 턴 자동 적용)
+- **파일 경로**: `.agents/rules/student-guide-workflow.md` (제출물 내부 동봉 사본: `docs/student-guide-workflow.md` — 기존 `.agents/rules/project-core.md`, `AGENTS.md`와 함께 매 턴 자동 적용)
 - **적용 전 (`001`, 커밋 `4dd0049`)**:
   - 계획 승인·TDD·`lua-reviewer` 리뷰 단계가 생략되어 `HelpView.lua:20` 문구 불일치, 테스트 기본값 `"galaga_states"` 실패, Windows 경로 미지원이 커밋 후 사후 점검에서야 발견됨.
 - **적용 후 (`002`~`008`, 커밋 `89018b4` ~ `26563b9`)**:
