@@ -53,6 +53,11 @@ function GameView:update(dt)
   self.effects:update(dt)
 end
 
+--- 히트스톱(타격감 프리즈 프레임) 소비
+function GameView:consumeHitstop(dt)
+  return self.effects:consumeHitstop(dt)
+end
+
 --- @param gfx  table  love.graphics 또는 가짜
 --- @param game table  GameModel (읽기 전용)
 function GameView:draw(gfx, game)
@@ -67,6 +72,7 @@ function GameView:draw(gfx, game)
   drawPowerups(gfx, game.powerups)
   BulletView.draw(gfx, game.bullets, game.enemyBullets)
   fx:drawParticles(gfx)
+  fx:drawPopups(gfx)
   gfx.pop()
 
   HudView.draw(gfx, game, self.width, self.height)

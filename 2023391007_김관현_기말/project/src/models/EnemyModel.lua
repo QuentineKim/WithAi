@@ -37,9 +37,16 @@ function EnemyModel:init(x, y, kind)
   self.alive = true
 end
 
---- 적 AI 상태를 갱신한다 (EnemyAI 에 위임).
+--- 적 AI 상태를 갱신한다 (EnemyAI 에 위임 + 서브클래스 훅 afterUpdate).
 function EnemyModel:update(dt, ctx)
   EnemyAI.update(self, dt, ctx)
+  if self.alive then
+    self:afterUpdate(dt, ctx)
+  end
+end
+
+--- AI 갱신 직후 종별 특수 행동 훅 (기본은 동작 없음).
+function EnemyModel:afterUpdate(_dt, _ctx)
 end
 
 --- 피해를 입고 격파되었으면 true 를 반환한다.
@@ -62,6 +69,10 @@ end
 
 function EnemyModel:centerY()
   return self.y + self.h * 0.5
+end
+
+--- 격파 시 종별 특수 효과 훅 (기본은 동작 없음, 서브클래스가 오버라이드).
+function EnemyModel:onDestroyed(_enemyBullets)
 end
 
 return EnemyModel

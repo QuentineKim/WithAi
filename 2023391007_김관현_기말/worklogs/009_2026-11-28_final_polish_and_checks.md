@@ -38,13 +38,26 @@
   ✅ OK: 계층 규칙 위반 0건
   ```
 
+## 프롬프트 기록 #3 (게임성 업그레이드 1~4안 추가)
+- 시각 / 커밋: 20:35 / `38dd887` → 기능 업그레이드 커밋
+- 도구: Antigravity
+- 내가 보낸 프롬프트:
+  > 1, 2, 3, 4 안 추가시켜
+- AI 결과 요약:
+  - **1안(히트스톱 + 플로팅 팝업)**: `EffectsView`에 `hitstop`/`consumeHitstop`/`popups`/`drawPopups` 추가, `GameView`·`PlayScene` 연동.
+  - **2안(프로시저럴 8비트 효과음)**: `main.lua`에 `love.sound.newSoundData` 기반 13종 레트로 효과음 합성기(`buildSfx`)를 구현해 `ctx.playSound`로 주입(MVC 경계 유지).
+  - **3안(적 종별 고유 패턴)**: `EnemyModel:afterUpdate`/`onDestroyed` 훅(Template Method)으로 `SniperEnemy` 0.4초 붉은 조준선 + 고속 저격탄(`EnemyView` 조준선 렌더)과 `TankEnemy` 격파 시 4방향 파편탄 구현.
+  - **4안(Graze 미사일 쿨다운 단축)**: `GameModel` 스침 판정 시 `missileCooldown` 0.5초 즉시 단축.
+  - [Before → After] 최초 구현 시 `SniperEnemy:update`를 직접 오버라이드해 `enemy_factory_test.lua`의 `sn.update == EnemyModel.update` 상속 검증이 실패했으나, `EnemyModel:afterUpdate` 훅으로 전환해 기존 80건 + 신규 `juice_and_patterns_test.lua` 5건 총 **85/85 통과** 달성.
+
 ## 검증 결과
 - `lua layer_check.lua src` (Lua 5.1.5 / 5.4.6): 39개 파일 검사, **위반 0건**
-- 전체 테스트 10개 파일(80건):
-  - Lua 5.1.5 (`lua-5.1.5`): **11/11 스크립트 통과 (실패 0)**
-  - Lua 5.4.6 (`lua`): **11/11 스크립트 통과 (실패 0)**
+- 전체 테스트 11개 파일(85건):
+  - Lua 5.1.5 (`lua-5.1.5`): **12/12 스크립트 통과 (실패 0)**
+  - Lua 5.4.6 (`lua`): **12/12 스크립트 통과 (실패 0)**
+- `luac` 비전역 검사: **전역 쓰기 0건**
 - `git tag -l`: `before-r7` (`7f11e8b`) 확인
 
 ## 다음 세션을 위한 인계 메모
-1) 완료: `math.atan2` 버전 호환 수정, `WeaponDecorator` 2A 매핑표 반영, `docs/student-guide-workflow.md` 동봉, `layer_check` 경계 위반 거절 원문 기록, `before-r7` 태그 복원, `docs/git_log.txt` 갱신.
-2) 남은 작업: 최종 압축파일 생성(`TODO.md` 제외 권장) 및 게임시스템설계(2A)·게임인공지능(3A) 게시판 제출.
+1) 완료: `math.atan2` 버전 호환 수정, `WeaponDecorator` 2A 매핑표 반영, `docs/student-guide-workflow.md` 동봉, `layer_check` 경계 위반 거절 원문 기록, `before-r7` 태그 복원, 게임성 업그레이드 1~4안 구현 및 보고서 줄 번호 동기화, `docs/git_log.txt` 갱신.
+2) 남은 작업: LÖVE 11.5에서 8비트 효과음·조준선·팝업·파편탄 실기 최종 확인 후 압축 제출(`TODO.md` 제외 권장).

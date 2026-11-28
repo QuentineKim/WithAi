@@ -27,12 +27,20 @@ function PlayScene:init(ctx)
   self.achievements = AchievementModel()
   self.achievements:subscribe(function(ev)
     self.view:onEvent(ev)
+    if self.ctx.playSound then
+      self.ctx.playSound(ev.type)
+    end
   end)
 end
 
 function PlayScene:update(dt)
   if dt > MAX_FRAME_DT then
     dt = MAX_FRAME_DT
+  end
+
+  if self.game.state == "playing" and self.view:consumeHitstop(dt) then
+    self.view:update(dt)
+    return
   end
 
   local input = self.controller:read()
@@ -47,6 +55,10 @@ function PlayScene:update(dt)
     local ev = events[i]
     self.view:onEvent(ev)
     self.achievements:onEvent(ev)
+    if self.ctx.playSound then
+      local sfxName = (ev.type == "fire" and ev.weapon == "missile") and "missile" or ev.type
+      self.ctx.playSound(sfxName)
+    end
   end
   self.view:update(dt)
 

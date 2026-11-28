@@ -1,6 +1,6 @@
 # MVC 겔러그 기말 프로젝트 (`2023391007_김관현_기말`)
 
-> 현재 상태: **필수 요건 R1 ~ R7 전체 완료** (`HelpScene`, `WaveParser`·`waves.txt`, 적 4종·`EnemyFactory`, `EnemyAI` 4상태, 업적 3종·`AchievementModel`, 하이스코어 `HighScoreModel`, R7 `SniperEnemy` 번짐 실측) + 패럴랙스 우주·트윈 사행 유도탄·Graze/Overdrive/파워업(`WeaponDecorator`)·보스 광폭화/레이저 구현 및 전체 80개 테스트 통과
+> 현재 상태: **필수 요건 R1 ~ R7 전체 완료** (`HelpScene`, `WaveParser`·`waves.txt`, 적 4종·`EnemyFactory`, `EnemyAI` 4상태, 업적 3종·`AchievementModel`, 하이스코어 `HighScoreModel`, R7 `SniperEnemy` 번짐 실측) + 패럴랙스 우주·트윈 사행 유도탄·Graze/Overdrive/파워업(`WeaponDecorator`)·보스 광폭화/레이저·히트스톱/팝업·프로시저럴 8비트 SFX·적 종별 특수 패턴 구현 및 전체 85개 테스트 통과
 
 ## 1. 출발 코드
 - **선택 B (공개 완성본)**: `lua_tuto/mvc/week05/examples/galaga_states`
@@ -14,7 +14,7 @@
   run.bat / run.sh
   project/
     src/      ← main.lua, conf.lua, waves.txt, models/, views/, controllers/, scenes/
-    tests/    ← helper.lua, layer_check.lua, phase_test.lua, scene_test.lua, wave_parser_test.lua, enemy_factory_test.lua, enemy_ai_test.lua, achievement_test.lua, highscore_test.lua, homing_test.lua, powerup_graze_test.lua, boss_enrage_test.lua
+    tests/    ← helper.lua, layer_check.lua, phase_test.lua, scene_test.lua, wave_parser_test.lua, enemy_factory_test.lua, enemy_ai_test.lua, achievement_test.lua, highscore_test.lua, homing_test.lua, powerup_graze_test.lua, boss_enrage_test.lua, juice_and_patterns_test.lua
   docs/       ← waves_format.md, git_log.txt, student-guide-workflow.md, report_게임시스템설계.md, report_게임인공지능.md
   worklogs/   ← 001~009 세션별 로그, 999_retrospective.md
 ```
@@ -35,6 +35,7 @@ lua highscore_test.lua src
 lua homing_test.lua src
 lua powerup_graze_test.lua src
 lua boss_enrage_test.lua src
+lua juice_and_patterns_test.lua src
 ```
 
 ## 4. 게임 실행 방법

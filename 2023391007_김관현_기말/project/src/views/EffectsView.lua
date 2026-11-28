@@ -17,6 +17,14 @@ local BANNER_TIME = 1.0
 local BOSS_WARN_TIME = 1.6
 local ACH_DURATION = 2.6
 local GRAVITY = 180
+local POPUP_LIFE = 0.75
+local POPUP_VY = -42
+
+local POWERUP_LABELS = {
+  spread = { text = "SPREAD!", r = 0.3, g = 1.0, b = 0.5 },
+  shield = { text = "SHIELD!", r = 0.3, g = 0.9, b = 1.0 },
+  slow   = { text = "SLOW!",   r = 0.85, g = 0.45, b = 1.0 },
+}
 
 local FIREWORK_COLORS = {
   { 1, 0.85, 0.2 },
@@ -40,7 +48,39 @@ function EffectsView:init(rand, width, height)
   self.achQueue = {}
   self.achCurrent = nil
   self.achTimer = 0
+  self.popups = {}
+  self.hitstop = 0
   self.ox, self.oy = 0, 0
+end
+
+function EffectsView:_popup(x, y, text, r, g, b)
+  self.popups[#self.popups + 1] = {
+    x = x,
+    y = y,
+    text = text,
+    life = POPUP_LIFE,
+    r = r or 1,
+    g = g or 1,
+    b = b or 1,
+  }
+end
+
+function EffectsView:_triggerHitstop(duration)
+  if duration > self.hitstop then
+    self.hitstop = duration
+  end
+end
+
+--- 히트스톱이 활성 중이면 dt 만큼 소비하고 true 를 반환한다.
+function EffectsView:consumeHitstop(dt)
+  if self.hitstop > 0 then
+    self.hitstop = self.hitstop - dt
+    if self.hitstop < 0 then
+      self.hitstop = 0
+    end
+    return true
+  end
+  return false
 end
 
 function EffectsView:_burst(x, y)
@@ -125,8 +165,16 @@ function EffectsView:onEvent(ev)
     self:_burst(ev.x, ev.y)
     self.flash = FLASH_TIME
     self.flashColor = { 0.3, 0.3, 0.4 }
+    local pts = ev.pts or 100
+    if ev.isDive then
+      self:_popup(ev.x, ev.y - 6, "DIVE x2! +" .. tostring(pts), 1, 0.88, 0.2)
+      self:_triggerHitstop(0.035)
+    else
+      self:_popup(ev.x, ev.y - 6, "+" .. tostring(pts), 1, 0.95, 0.75)
+    end
   elseif ev.type == "player_hit" then
     self.shake = SHAKE_TIME
+    self:_triggerHitstop(0.06)
   elseif ev.type == "formation_cleared" then
     self.banner = BANNER_TIME
     self.bannerText = "WAVE CLEAR"
@@ -147,6 +195,8 @@ function EffectsView:onEvent(ev)
     self.flash = 0.25
     self.flashColor = { 1, 0.85, 0.2 }
     self.shake = 0.5
+    self:_popup(bx, by - 10, "BOSS CLEAR! +1000", 1, 0.9, 0.25)
+    self:_triggerHitstop(0.07)
   elseif ev.type == "achievement_unlocked" then
     self:_celebrate()
     if not self.achCurrent then
@@ -156,7 +206,10 @@ function EffectsView:onEvent(ev)
       self.achQueue[#self.achQueue + 1] = ev
     end
   elseif ev.type == "graze" then
-    self:_sparks(ev.x or (self.width * 0.5), ev.y or (self.height * 0.8), 4, 0.3, 0.95, 1)
+    local gx = ev.x or (self.width * 0.5)
+    local gy = ev.y or (self.height * 0.8)
+    self:_sparks(gx, gy, 4, 0.3, 0.95, 1)
+    self:_popup(gx, gy - 14, "GRAZE +25", 0.3, 0.95, 1)
   elseif ev.type == "overdrive_started" then
     self:_celebrate()
     self.banner = 1.4
@@ -165,10 +218,13 @@ function EffectsView:onEvent(ev)
   elseif ev.type == "powerup_picked" then
     self.flash = 0.08
     self.flashColor = { 0.3, 0.9, 0.6 }
+    local st = POWERUP_LABELS[ev.kind] or POWERUP_LABELS.spread
+    self:_popup(ev.x or (self.width * 0.5), (ev.y or (self.height * 0.8)) - 10, st.text, st.r, st.g, st.b)
   elseif ev.type == "shield_broken" then
     self.flash = 0.15
     self.flashColor = { 0.2, 0.9, 1 }
     self.shake = 0.2
+    self:_triggerHitstop(0.04)
   elseif ev.type == "boss_enraged" then
     self.flash = 0.25
     self.flashColor = { 0.9, 0.1, 0.15 }
@@ -176,6 +232,7 @@ function EffectsView:onEvent(ev)
     self.banner = 1.5
     self.bannerText = "BOSS ENRAGED!"
     self.bannerColor = { 1, 0.2, 0.25 }
+    self:_triggerHitstop(0.055)
   end
 end
 
@@ -218,6 +275,16 @@ function EffectsView:update(dt)
       table.remove(list, i)
     end
   end
+
+  local pops = self.popups
+  for i = #pops, 1, -1 do
+    local pop = pops[i]
+    pop.y = pop.y + POPUP_VY * dt
+    pop.life = pop.life - dt
+    if pop.life <= 0 then
+      table.remove(pops, i)
+    end
+  end
 end
 
 function EffectsView:drawFlash(gfx, width, height)
@@ -234,6 +301,15 @@ function EffectsView:drawParticles(gfx)
     gfx.setColor(p.r or 1, p.g or 0.8, p.b or 0.2)
     local size = p.size or 3
     gfx.rectangle("fill", p.x, p.y, size, size)
+  end
+end
+
+function EffectsView:drawPopups(gfx)
+  for i = 1, #self.popups do
+    local pop = self.popups[i]
+    local alpha = math.min(1, pop.life / POPUP_LIFE * 1.4)
+    gfx.setColor(pop.r, pop.g, pop.b, alpha)
+    gfx.printf(pop.text, pop.x - 60, pop.y, 120, "center")
   end
 end
 

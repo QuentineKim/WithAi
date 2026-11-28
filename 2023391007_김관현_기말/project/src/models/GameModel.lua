@@ -25,6 +25,7 @@ local MISSILE_SPREAD = 55 * math.pi / 180
 local MISSILE_COOLDOWN = 0.6
 local GRAZE_MARGIN = 18
 local GRAZE_STEP = 25
+local GRAZE_MISSILE_REDUCE = 0.5
 local OVERDRIVE_TIME = 5.0
 local SPREAD_TIME = 8.0
 local SLOW_TIME = 6.0
@@ -57,6 +58,10 @@ function GameModel:init(opts)
     playerY = 0,
     width = self.width,
     height = self.height,
+    enemyBullets = nil,
+    emit = function(ev)
+      self:_emit(ev)
+    end,
   }
   self:reset()
 end
@@ -65,6 +70,7 @@ function GameModel:reset()
   self.player = PlayerModel(self.width * 0.5 - 20, self.height - 60)
   self.bullets = {}
   self.enemyBullets = {}
+  self._aiCtx.enemyBullets = self.enemyBullets
   self.enemies = {}
   self.powerups = {}
   self.score = 0
@@ -183,7 +189,7 @@ function GameModel:update(dt, input)
     self.bullets[#self.bullets + 1] = m1
     self.bullets[#self.bullets + 1] = m2
     self.missileCooldown = MISSILE_COOLDOWN
-    self:_emit({ type = "fire" })
+    self:_emit({ type = "fire", weapon = "missile" })
   end
   self:_steerMissiles(dt)
 
@@ -305,7 +311,10 @@ function GameModel:_resolveCollisions()
           local pts = (e.scoreValue or 100) * (isDive and 2 or 1)
           self.score = self.score + pts
           local ex, ey = e:centerX(), e:centerY()
-          self:_emit({ type = "enemy_destroyed", x = ex, y = ey })
+          self:_emit({ type = "enemy_destroyed", x = ex, y = ey, pts = pts, isDive = isDive })
+          if e.onDestroyed then
+            e:onDestroyed(self.enemyBullets)
+          end
           if isDive and self.rng:range(2) == 1 then
             local kind = POWERUP_KINDS[self.rng:range(#POWERUP_KINDS)]
             self.powerups[#self.powerups + 1] = {
@@ -345,6 +354,7 @@ function GameModel:_resolveCollisions()
     elseif not eb.grazed and overlapsExpanded(eb, self.player, GRAZE_MARGIN) then
       eb.grazed = true
       self.score = self.score + 25
+      self.missileCooldown = math.max(0, self.missileCooldown - GRAZE_MISSILE_REDUCE)
       self:_emit({ type = "graze", x = self.player.x + self.player.w * 0.5, y = self.player.y })
       if self.overdriveTimer <= 0 then
         self.grazeGauge = self.grazeGauge + GRAZE_STEP
