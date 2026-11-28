@@ -1,11 +1,33 @@
-commit 16d89f36c93db200522dd1d9578a9a4a27b7c732
+commit 00b2b80df778e8bbaba1b476637ed6ae2efdea0d
+Author: QuentineKim <dkqltmxk1@gmail.com>
+Date:   2026-11-28 20:41:33 +0900
+
+    feat: add hitstop/popups, procedural 8-bit SFX, enemy unique patterns, and graze missile boost
+
+ .../README.md"                                     |  5 +-
+ ...212\244\355\205\234\354\204\244\352\263\204.md" | 16 ++--
+ ...235\270\352\263\265\354\247\200\353\212\245.md" | 22 ++---
+ .../project/src/main.lua"                          | 76 +++++++++++++++++
+ .../project/src/models/EnemyModel.lua"             | 13 ++-
+ .../project/src/models/GameModel.lua"              | 14 +++-
+ .../project/src/models/SniperEnemy.lua"            | 44 ++++++++++
+ .../project/src/models/TankEnemy.lua"              | 28 +++++++
+ .../project/src/scenes/PlayScene.lua"              | 12 +++
+ .../project/src/views/EffectsView.lua"             | 78 +++++++++++++++++-
+ .../project/src/views/EnemyView.lua"               |  4 +
+ .../project/src/views/GameView.lua"                |  6 ++
+ .../project/tests/juice_and_patterns_test.lua"     | 95 ++++++++++++++++++++++
+ .../009_2026-11-28_final_polish_and_checks.md"     | 23 ++++--
+ 14 files changed, 406 insertions(+), 30 deletions(-)
+
+commit 38dd8878c5234467cb5b00ff85c5c7704fb971c9
 Author: QuentineKim <dkqltmxk1@gmail.com>
 Date:   2026-11-28 20:32:10 +0900
 
     docs: refresh git_log.txt after final polish
 
- .../docs/git_log.txt"                              | Bin 135816 -> 277062 bytes
- 1 file changed, 0 insertions(+), 0 deletions(-)
+ .../docs/git_log.txt"                              | 362 +++++++++++----------
+ 1 file changed, 198 insertions(+), 164 deletions(-)
 
 commit 26c8dd7a34b285d1c122c0cff8830a4249611db5
 Author: QuentineKim <dkqltmxk1@gmail.com>
