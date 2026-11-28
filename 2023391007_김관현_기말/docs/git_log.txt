@@ -1,11 +1,45 @@
-﻿commit 5262b765ffec979376fbf5a3fe60c24790bde395
+commit 16d89f36c93db200522dd1d9578a9a4a27b7c732
+Author: QuentineKim <dkqltmxk1@gmail.com>
+Date:   2026-11-28 20:32:10 +0900
+
+    docs: refresh git_log.txt after final polish
+
+ .../docs/git_log.txt"                              | Bin 135816 -> 277062 bytes
+ 1 file changed, 0 insertions(+), 0 deletions(-)
+
+commit 26c8dd7a34b285d1c122c0cff8830a4249611db5
+Author: QuentineKim <dkqltmxk1@gmail.com>
+Date:   2026-11-28 20:32:10 +0900
+
+    chore: fix atan2 compat, bundle workflow rule, update 2A report and worklog 009
+
+ .../README.md"                                     |  4 +-
+ .../TODO.md"                                       |  2 +-
+ ...212\244\355\205\234\354\204\244\352\263\204.md" |  5 ++-
+ .../docs/student-guide-workflow.md"                | 14 ++++++
+ .../project/src/models/BossModel.lua"              |  4 +-
+ .../project/src/models/homing.lua"                 |  6 +--
+ .../009_2026-11-28_final_polish_and_checks.md"     | 50 ++++++++++++++++++++++
+ .../worklogs/999_retrospective.md"                 |  2 +-
+ 8 files changed, 76 insertions(+), 11 deletions(-)
+
+commit 61c5932e34f25502bef68938991bce9f77230f0b
+Author: QuentineKim <153470865+QuentineKim@users.noreply.github.com>
+Date:   2026-11-28 14:34:18 +0900
+
+    docs: refresh git_log.txt after playtest confirmation
+
+ .../docs/git_log.txt"                               | 21 ++++++++++++++++++++-
+ 1 file changed, 20 insertions(+), 1 deletion(-)
+
+commit 5262b765ffec979376fbf5a3fe60c24790bde395
 Author: QuentineKim <153470865+QuentineKim@users.noreply.github.com>
 Date:   2026-11-28 14:34:17 +0900
 
     docs: record verified LOVE 11.5 playtest in worklog 008 and TODO
 
- 2023391007_김관현_기말/TODO.md                                      | 4 ++--
- 2023391007_김관현_기말/worklogs/008_2026-11-28_r7_spread_measure.md | 2 +-
+ .../TODO.md"                                                          | 4 ++--
+ .../worklogs/008_2026-11-28_r7_spread_measure.md"                     | 2 +-
  2 files changed, 3 insertions(+), 3 deletions(-)
 
 commit f6fc969a0ba8939b987b38712dd3ea2fa8369b8b
@@ -14,7 +48,7 @@ Date:   2026-11-28 14:28:12 +0900
 
     docs: generate git_log.txt for final submission
 
- 2023391007_김관현_기말/docs/git_log.txt | 2679 +++++++++++++++++++++++++++++++
+ .../docs/git_log.txt"                              | 2679 ++++++++++++++++++++
  1 file changed, 2679 insertions(+)
 
 commit b1bd3659574e7aaf64fd1f502fbe0123d6ec01b9
@@ -23,12 +57,12 @@ Date:   2026-11-28 14:28:11 +0900
 
     docs: sync report line numbers, add R7 spread analysis and 999 retrospective
 
- 2023391007_김관현_기말/README.md                   |  6 +-
- 2023391007_김관현_기말/TODO.md                     | 45 +++++--------
- .../docs/report_게임시스템설계.md                  | 30 ++++-----
- 2023391007_김관현_기말/docs/report_게임인공지능.md | 43 ++++++++-----
- .../worklogs/008_2026-11-28_r7_spread_measure.md   | 73 ++++++++++++++++++++++
- .../worklogs/999_retrospective.md                  | 35 +++++++++++
+ .../README.md"                                     |  6 +-
+ .../TODO.md"                                       | 45 +++++--------
+ ...212\244\355\205\234\354\204\244\352\263\204.md" | 30 ++++-----
+ ...235\270\352\263\265\354\247\200\353\212\245.md" | 43 ++++++++-----
+ .../worklogs/008_2026-11-28_r7_spread_measure.md"  | 73 ++++++++++++++++++++++
+ .../worklogs/999_retrospective.md"                 | 35 +++++++++++
  6 files changed, 167 insertions(+), 65 deletions(-)
 
 commit 26563b9b5c9c95483a7e383237dc50914d46bcee
@@ -37,11 +71,11 @@ Date:   2026-11-28 14:25:08 +0900
 
     feat: add R7 SniperEnemy with minimal MVC spread
 
- .../project/src/models/EnemyFactory.lua            |  4 ++
- .../project/src/models/SniperEnemy.lua             | 19 ++++++++++
- .../project/src/views/EnemyView.lua                |  1 +
- 2023391007_김관현_기말/project/src/waves.txt       | 12 +++---
- .../project/tests/enemy_factory_test.lua           | 43 ++++++++++++++++++----
+ .../project/src/models/EnemyFactory.lua"           |  4 ++
+ .../project/src/models/SniperEnemy.lua"            | 19 ++++++++++
+ .../project/src/views/EnemyView.lua"               |  1 +
+ .../project/src/waves.txt"                         | 12 +++---
+ .../project/tests/enemy_factory_test.lua"          | 43 ++++++++++++++++++----
  5 files changed, 66 insertions(+), 13 deletions(-)
 
 commit 7f11e8b2a43f06f0d8e7f9bbfe1f100734d2c51c
@@ -50,9 +84,9 @@ Date:   2026-11-28 14:23:24 +0900
 
     docs: sync worklog commit hashes before R7
 
- 2023391007_김관현_기말/TODO.md                                      | 4 ++--
- 2023391007_김관현_기말/worklogs/006_2026-11-28_r5_achievements.md   | 6 +++---
- .../worklogs/007_2026-11-28_r6_and_gameplay_upgrade.md              | 4 ++--
+ .../TODO.md"                                                        | 4 ++--
+ .../worklogs/006_2026-11-28_r5_achievements.md"                     | 6 +++---
+ .../worklogs/007_2026-11-28_r6_and_gameplay_upgrade.md"             | 4 ++--
  3 files changed, 7 insertions(+), 7 deletions(-)
 
 commit 4f919e19e71eb11a64900d3d5ed47e7a00e3c88d
@@ -63,10 +97,10 @@ Date:   2026-11-28 14:11:44 +0900
     
     Use shared overlap checks for boss laser hits, continue resolving enemy bullets after game over, and update boss laser rendering dimensions. Clarify the worklog prompt.
 
- .../project/src/models/BossPhase.lua                   | 18 ++++++++----------
- .../project/src/models/GameModel.lua                   |  5 ++---
- 2023391007_김관현_기말/project/src/views/BossView.lua  | 13 +++++--------
- .../worklogs/004_2026-11-27_r3_enemy_factory.md        |  2 +-
+ .../project/src/models/BossPhase.lua"                  | 18 ++++++++----------
+ .../project/src/models/GameModel.lua"                  |  5 ++---
+ .../project/src/views/BossView.lua"                    | 13 +++++--------
+ .../worklogs/004_2026-11-27_r3_enemy_factory.md"       |  2 +-
  4 files changed, 16 insertions(+), 22 deletions(-)
 
 commit a723406560775e4529aa103f6501f1c882ed3373
@@ -77,40 +111,40 @@ Date:   2026-11-28 14:03:33 +0900
     
     Add event-driven achievements and persistent high scores, alongside parallax visuals, weaving homing missiles, graze-powered weapon upgrades, power-ups, and an enraged boss phase. Include focused tests and update project documentation.
 
- 2023391007_김관현_기말/README.md                   |  11 +-
- 2023391007_김관현_기말/TODO.md                     |  58 +++----
- .../docs/report_게임시스템설계.md                  |  24 ++-
- 2023391007_김관현_기말/docs/report_게임인공지능.md |  16 +-
- 2023391007_김관현_기말/project/src/main.lua        |  17 ++
- .../project/src/models/AchievementModel.lua        |  97 +++++++++++
- .../project/src/models/BossModel.lua               |  64 ++++++-
- .../project/src/models/BossPhase.lua               |  32 +++-
- .../project/src/models/BulletModel.lua             |  16 ++
- .../project/src/models/GameModel.lua               | 148 ++++++++++++++---
- .../project/src/models/HighScoreModel.lua          | 107 ++++++++++++
- .../project/src/models/WeaponDecorator.lua         |  78 +++++++++
- .../project/src/models/homing.lua                  |  34 ++++
- .../project/src/scenes/PlayScene.lua               |   9 +-
- .../project/src/scenes/ResultScene.lua             |  12 +-
- .../project/src/views/BossView.lua                 |  31 +++-
- .../project/src/views/BulletView.lua               |  11 ++
- .../project/src/views/EffectsView.lua              | 184 ++++++++++++++++++++-
- .../project/src/views/GameView.lua                 |  32 +++-
- .../project/src/views/HudView.lua                  |  39 ++++-
- .../project/src/views/PlayerView.lua               |  16 +-
- .../project/src/views/ResultView.lua               |  14 +-
- .../project/src/views/StarfieldView.lua            |  81 +++++++++
- .../project/tests/achievement_test.lua             | 175 ++++++++++++++++++++
- .../project/tests/boss_enrage_test.lua             | 108 ++++++++++++
- .../project/tests/highscore_test.lua               |  94 +++++++++++
- .../project/tests/homing_test.lua                  |  65 ++++++++
- .../project/tests/powerup_graze_test.lua           | 106 ++++++++++++
- .../worklogs/002_2026-11-21_r1_review_fix.md       |   8 +-
- .../worklogs/003_2026-11-26_r2_wave_parser.md      |  31 +++-
- .../worklogs/004_2026-11-27_r3_enemy_factory.md    |  21 ++-
- .../worklogs/005_2026-11-27_r4_enemy_ai.md         |  14 +-
- .../worklogs/006_2026-11-28_r5_achievements.md     |  56 +++++++
- .../worklogs/007_2026-11-28_r6_and_gameplay_upgrade.md |  73 ++++++++
+ .../README.md"                                     |  11 +-
+ .../TODO.md"                                       |  58 +++----
+ ...212\244\355\205\234\354\204\244\352\263\204.md" |  24 ++-
+ ...235\270\352\263\265\354\247\200\353\212\245.md" |  16 +-
+ .../project/src/main.lua"                          |  17 ++
+ .../project/src/models/AchievementModel.lua"       |  97 +++++++++++
+ .../project/src/models/BossModel.lua"              |  64 ++++++-
+ .../project/src/models/BossPhase.lua"              |  32 +++-
+ .../project/src/models/BulletModel.lua"            |  16 ++
+ .../project/src/models/GameModel.lua"              | 148 ++++++++++++++---
+ .../project/src/models/HighScoreModel.lua"         | 107 ++++++++++++
+ .../project/src/models/WeaponDecorator.lua"        |  78 +++++++++
+ .../project/src/models/homing.lua"                 |  34 ++++
+ .../project/src/scenes/PlayScene.lua"              |   9 +-
+ .../project/src/scenes/ResultScene.lua"            |  12 +-
+ .../project/src/views/BossView.lua"                |  31 +++-
+ .../project/src/views/BulletView.lua"              |  11 ++
+ .../project/src/views/EffectsView.lua"             | 184 ++++++++++++++++++++-
+ .../project/src/views/GameView.lua"                |  32 +++-
+ .../project/src/views/HudView.lua"                 |  39 ++++-
+ .../project/src/views/PlayerView.lua"              |  16 +-
+ .../project/src/views/ResultView.lua"              |  14 +-
+ .../project/src/views/StarfieldView.lua"           |  81 +++++++++
+ .../project/tests/achievement_test.lua"            | 175 ++++++++++++++++++++
+ .../project/tests/boss_enrage_test.lua"            | 108 ++++++++++++
+ .../project/tests/highscore_test.lua"              |  94 +++++++++++
+ .../project/tests/homing_test.lua"                 |  65 ++++++++
+ .../project/tests/powerup_graze_test.lua"          | 106 ++++++++++++
+ .../worklogs/002_2026-11-21_r1_review_fix.md"      |   8 +-
+ .../worklogs/003_2026-11-26_r2_wave_parser.md"     |  31 +++-
+ .../worklogs/004_2026-11-27_r3_enemy_factory.md"   |  21 ++-
+ .../worklogs/005_2026-11-27_r4_enemy_ai.md"        |  14 +-
+ .../worklogs/006_2026-11-28_r5_achievements.md"    |  56 +++++++
+ .../007_2026-11-28_r6_and_gameplay_upgrade.md"     |  73 ++++++++
  34 files changed, 1758 insertions(+), 124 deletions(-)
 
 commit deef9868ece8e5ab390167394991879216ec90bd
@@ -119,7 +153,7 @@ Date:   2026-11-27 17:58:52 +0900
 
     docs: add remaining final project TODO checklist
 
- 2023391007_김관현_기말/TODO.md | 90 ++++++++++++++++++++++++++++++++++++++++++
+ .../TODO.md"                                       | 90 ++++++++++++++++++++++
  1 file changed, 90 insertions(+)
 
 commit 869928680196849a75df7c2f2a2210970c0fadf2
@@ -128,14 +162,14 @@ Date:   2026-11-27 17:58:14 +0900
 
     feat: add R4 4-state EnemyAI FSM with deterministic rng
 
- 2023391007_김관현_기말/README.md                   |   8 +-
- .../docs/report_게임시스템설계.md                  |  18 ++-
- 2023391007_김관현_기말/docs/report_게임인공지능.md |  39 +++--
- .../project/src/models/EnemyAI.lua                 | 105 +++++++++++++
- .../project/src/models/EnemyModel.lua              |  18 ++-
- .../project/src/models/GameModel.lua               |  29 +++-
- .../project/tests/enemy_ai_test.lua                | 172 +++++++++++++++++++++
- .../worklogs/005_2026-11-27_r4_enemy_ai.md         |  43 ++++++
+ .../README.md"                                     |   8 +-
+ ...212\244\355\205\234\354\204\244\352\263\204.md" |  18 ++-
+ ...235\270\352\263\265\354\247\200\353\212\245.md" |  39 +++--
+ .../project/src/models/EnemyAI.lua"                | 105 +++++++++++++
+ .../project/src/models/EnemyModel.lua"             |  18 ++-
+ .../project/src/models/GameModel.lua"              |  29 +++-
+ .../project/tests/enemy_ai_test.lua"               | 172 +++++++++++++++++++++
+ .../worklogs/005_2026-11-27_r4_enemy_ai.md"        |  43 ++++++
  8 files changed, 405 insertions(+), 27 deletions(-)
 
 commit 5b31ea1ff8d6d4d13a7df8581fa3653edd97672c
@@ -144,16 +178,16 @@ Date:   2026-11-27 17:53:23 +0900
 
     feat: add R3 enemy subclasses and EnemyFactory registry
 
- .../project/src/models/BasicEnemy.lua              |  17 +++
- .../project/src/models/EnemyFactory.lua            |  57 +++++++++
- .../project/src/models/EnemyModel.lua              |  29 ++++-
- .../project/src/models/GameModel.lua               |  16 ++-
- .../project/src/models/ScoutEnemy.lua              |  19 +++
- .../project/src/models/TankEnemy.lua               |  19 +++
- .../project/src/views/EnemyView.lua                |  10 +-
- 2023391007_김관현_기말/project/src/waves.txt       |  79 ++++++------
- .../project/tests/enemy_factory_test.lua           | 139 +++++++++++++++++++++
- .../worklogs/004_2026-11-27_r3_enemy_factory.md    |  57 +++++++++
+ .../project/src/models/BasicEnemy.lua"             |  17 +++
+ .../project/src/models/EnemyFactory.lua"           |  57 +++++++++
+ .../project/src/models/EnemyModel.lua"             |  29 ++++-
+ .../project/src/models/GameModel.lua"              |  16 ++-
+ .../project/src/models/ScoutEnemy.lua"             |  19 +++
+ .../project/src/models/TankEnemy.lua"              |  19 +++
+ .../project/src/views/EnemyView.lua"               |  10 +-
+ .../project/src/waves.txt"                         |  79 ++++++------
+ .../project/tests/enemy_factory_test.lua"          | 139 +++++++++++++++++++++
+ .../worklogs/004_2026-11-27_r3_enemy_factory.md"   |  57 +++++++++
  10 files changed, 388 insertions(+), 54 deletions(-)
 
 commit 2eb0aef7ec3214772fce6bf25320e6ec71cc5331
@@ -162,17 +196,17 @@ Date:   2026-11-26 00:20:40 +0900
 
     feat: add R2 wave format, WaveParser, and wave-driven spawning
 
- 2023391007_김관현_기말/README.md                   |  13 +-
- .../docs/report_게임시스템설계.md                  |  21 ++-
- 2023391007_김관현_기말/docs/waves_format.md        |  86 ++++++++++
- 2023391007_김관현_기말/project/src/main.lua        |   8 +
- .../project/src/models/EnemyModel.lua              |   4 +-
- .../project/src/models/GameModel.lua               |  13 +-
- .../project/src/models/WaveParser.lua              | 126 ++++++++++++++
- .../project/src/scenes/PlayScene.lua               |   7 +-
- 2023391007_김관현_기말/project/src/waves.txt       |  55 +++++++
- .../project/tests/wave_parser_test.lua             | 181 +++++++++++++++++++++
- .../worklogs/003_2026-11-26_r2_wave_parser.md      |  63 +++++++
+ .../README.md"                                     |  13 +-
+ ...212\244\355\205\234\354\204\244\352\263\204.md" |  21 ++-
+ .../docs/waves_format.md"                          |  86 ++++++++++
+ .../project/src/main.lua"                          |   8 +
+ .../project/src/models/EnemyModel.lua"             |   4 +-
+ .../project/src/models/GameModel.lua"              |  13 +-
+ .../project/src/models/WaveParser.lua"             | 126 ++++++++++++++
+ .../project/src/scenes/PlayScene.lua"              |   7 +-
+ .../project/src/waves.txt"                         |  55 +++++++
+ .../project/tests/wave_parser_test.lua"            | 181 +++++++++++++++++++++
+ .../worklogs/003_2026-11-26_r2_wave_parser.md"     |  63 +++++++
  11 files changed, 560 insertions(+), 17 deletions(-)
 
 commit 899d3aae2a55d605b2835e49b64b6ef517bb18b5
@@ -191,15 +225,15 @@ Date:   2026-11-21 15:20:17 +0900
     fix: enforce student guide workflow and refine R1 tests
 
  .agents/rules/student-guide-workflow.md            | 14 ++++++
- 2023391007_김관현_기말/README.md                   |  2 +-
- .../docs/report_게임시스템설계.md                  |  2 +-
- .../project/src/views/HelpView.lua                 |  2 +-
- 2023391007_김관현_기말/project/tests/helper.lua    |  2 +-
- .../project/tests/layer_check.lua                  |  8 ++--
- .../project/tests/phase_test.lua                   |  6 +--
- .../project/tests/scene_test.lua                   | 19 +++++---
- .../worklogs/001_2026-11-21_baseline_r1.md         |  8 ++--
- .../worklogs/002_2026-11-21_r1_review_fix.md       | 53 ++++++++++++++++++++++
+ .../README.md"                                     |  2 +-
+ ...212\244\355\205\234\354\204\244\352\263\204.md" |  2 +-
+ .../project/src/views/HelpView.lua"                |  2 +-
+ .../project/tests/helper.lua"                      |  2 +-
+ .../project/tests/layer_check.lua"                 |  8 ++--
+ .../project/tests/phase_test.lua"                  |  6 +--
+ .../project/tests/scene_test.lua"                  | 19 +++++---
+ .../worklogs/001_2026-11-21_baseline_r1.md"        |  8 ++--
+ .../worklogs/002_2026-11-21_r1_review_fix.md"      | 53 ++++++++++++++++++++++
  10 files changed, 95 insertions(+), 21 deletions(-)
 
 commit 4dd00498dc216cacf74a8549ff3947771d5633b8
@@ -210,46 +244,46 @@ Date:   2026-11-21 14:54:34 +0900
     
     Set up the student project from the Week 05 Galaga example and add an R1 help screen accessible from the title scene. Include headless scene and phase tests, run scripts, and draft reports and worklog.
 
- 2023391007_김관현_기말/README.md                   |  53 ++++
- .../docs/report_게임시스템설계.md                  |  44 ++++
- 2023391007_김관현_기말/docs/report_게임인공지능.md |  64 +++++
- 2023391007_김관현_기말/project/src/conf.lua        |  10 +
- .../project/src/controllers/InputController.lua    |  51 ++++
- 2023391007_김관현_기말/project/src/main.lua        |  53 ++++
- .../project/src/models/BossModel.lua               |  69 ++++++
- .../project/src/models/BossPhase.lua               |  54 +++++
- .../project/src/models/BulletModel.lua             |  38 +++
- .../project/src/models/EnemyModel.lua              |  28 +++
- .../project/src/models/FormationPhase.lua          |  43 ++++
- .../project/src/models/GameModel.lua               | 255 ++++++++++++++++++++
- .../project/src/models/PlayerModel.lua             |  47 ++++
- .../project/src/models/class.lua                   |  25 ++
- .../project/src/models/homing.lua                  |  39 +++
- 2023391007_김관현_기말/project/src/models/rng.lua  |  37 +++
- .../project/src/scenes/HelpScene.lua               |  26 ++
- .../project/src/scenes/PauseScene.lua              |  28 +++
- .../project/src/scenes/PlayScene.lua               |  57 +++++
- .../project/src/scenes/ResultScene.lua             |  31 +++
- .../project/src/scenes/SceneStack.lua              | 103 ++++++++
- .../project/src/scenes/TitleScene.lua              |  29 +++
- .../project/src/views/BossView.lua                 |  21 ++
- .../project/src/views/BulletView.lua               |  32 +++
- .../project/src/views/EffectsView.lua              |  98 ++++++++
- .../project/src/views/EnemyView.lua                |  19 ++
- .../project/src/views/GameView.lua                 |  50 ++++
- .../project/src/views/HelpView.lua                 |  23 ++
- .../project/src/views/HudView.lua                  |  14 ++
- .../project/src/views/PauseView.lua                |  13 +
- .../project/src/views/PlayerView.lua               |  15 ++
- .../project/src/views/ResultView.lua               |  19 ++
- .../project/src/views/TitleView.lua                |  13 +
- 2023391007_김관현_기말/project/tests/helper.lua    | 147 ++++++++++++
- .../project/tests/layer_check.lua                  |  90 +++++++
- .../project/tests/phase_test.lua                   | 152 ++++++++++++
- .../project/tests/scene_test.lua                   | 266 +++++++++++++++++++++
- 2023391007_김관현_기말/run.bat                     |  21 ++
- 2023391007_김관현_기말/run.sh                      |  26 ++
- .../worklogs/001_2026-11-21_baseline_r1.md         |  73 ++++++
+ .../README.md"                                     |  53 ++++
+ ...212\244\355\205\234\354\204\244\352\263\204.md" |  44 ++++
+ ...235\270\352\263\265\354\247\200\353\212\245.md" |  64 +++++
+ .../project/src/conf.lua"                          |  10 +
+ .../project/src/controllers/InputController.lua"   |  51 ++++
+ .../project/src/main.lua"                          |  53 ++++
+ .../project/src/models/BossModel.lua"              |  69 ++++++
+ .../project/src/models/BossPhase.lua"              |  54 +++++
+ .../project/src/models/BulletModel.lua"            |  38 +++
+ .../project/src/models/EnemyModel.lua"             |  28 +++
+ .../project/src/models/FormationPhase.lua"         |  43 ++++
+ .../project/src/models/GameModel.lua"              | 255 ++++++++++++++++++++
+ .../project/src/models/PlayerModel.lua"            |  47 ++++
+ .../project/src/models/class.lua"                  |  25 ++
+ .../project/src/models/homing.lua"                 |  39 +++
+ .../project/src/models/rng.lua"                    |  37 +++
+ .../project/src/scenes/HelpScene.lua"              |  26 ++
+ .../project/src/scenes/PauseScene.lua"             |  28 +++
+ .../project/src/scenes/PlayScene.lua"              |  57 +++++
+ .../project/src/scenes/ResultScene.lua"            |  31 +++
+ .../project/src/scenes/SceneStack.lua"             | 103 ++++++++
+ .../project/src/scenes/TitleScene.lua"             |  29 +++
+ .../project/src/views/BossView.lua"                |  21 ++
+ .../project/src/views/BulletView.lua"              |  32 +++
+ .../project/src/views/EffectsView.lua"             |  98 ++++++++
+ .../project/src/views/EnemyView.lua"               |  19 ++
+ .../project/src/views/GameView.lua"                |  50 ++++
+ .../project/src/views/HelpView.lua"                |  23 ++
+ .../project/src/views/HudView.lua"                 |  14 ++
+ .../project/src/views/PauseView.lua"               |  13 +
+ .../project/src/views/PlayerView.lua"              |  15 ++
+ .../project/src/views/ResultView.lua"              |  19 ++
+ .../project/src/views/TitleView.lua"               |  13 +
+ .../project/tests/helper.lua"                      | 147 ++++++++++++
+ .../project/tests/layer_check.lua"                 |  90 +++++++
+ .../project/tests/phase_test.lua"                  | 152 ++++++++++++
+ .../project/tests/scene_test.lua"                  | 266 +++++++++++++++++++++
+ .../run.bat"                                       |  21 ++
+ .../run.sh"                                        |  26 ++
+ .../worklogs/001_2026-11-21_baseline_r1.md"        |  73 ++++++
  40 files changed, 2276 insertions(+)
 
 commit b5057d9120949bac60cc2429baa83543a98146ca
@@ -284,13 +318,13 @@ Date:   2026-11-21 11:43:50 +0900
     final report
 
  docs/ai/prompt-engineering-guide-student.md        |   6 +-
- .../공지_게임시스템설계(2A)_기말과제_바이브코딩.md |  89 ++++++++++
- .../공지_게임인공지능(3A)_기말과제_바이브코딩.md   |  98 +++++++++++
- .../exams/공지_기말과제_공통명세_바이브코딩.md     | 180 +++++++++++++++++++++
- lua_tuto/mvc/skill_agent/강사노트.md               |   3 +-
- lua_tuto/mvc/skill_agent/기말과제_채점표.md        |  89 ++++++++++
- lua_tuto/mvc/skill_agent/작성_가이드.md            |   2 +-
- lua_tuto/mvc/skill_agent/프롬프트_예시집.md        |   2 +-
+ ...235\264\353\270\214\354\275\224\353\224\251.md" |  89 ++++++++++
+ ...235\264\353\270\214\354\275\224\353\224\251.md" |  98 +++++++++++
+ ...235\264\353\270\214\354\275\224\353\224\251.md" | 180 +++++++++++++++++++++
+ ...260\225\354\202\254\353\205\270\355\212\270.md" |   3 +-
+ ...40\234_\354\261\204\354\240\220\355\221\234.md" |  89 ++++++++++
+ ...04\261_\352\260\200\354\235\264\353\223\234.md" |   2 +-
+ ...12\270_\354\230\210\354\213\234\354\247\221.md" |   2 +-
  8 files changed, 464 insertions(+), 5 deletions(-)
 
 commit 379cdef1e7a5d95b2d32bc2d431e75951b7fe662
@@ -331,7 +365,7 @@ Date:   2026-11-21 11:03:09 +0900
  .../skills/love2d-feature-scaffold/SKILL.md        |  23 +++
  .../kit/.agents/skills/lua-expert/SKILL.md         |  24 +++
  .../kit/.agents/workflows/prompt-expert.md         |  24 +++
- lua_tuto/mvc/skill_agent/사용법_명시적_암시적.md   | 200 +++++++++++++++++++++
+ ...40\201_\354\225\224\354\213\234\354\240\201.md" | 200 +++++++++++++++++++++
  33 files changed, 1045 insertions(+), 33 deletions(-)
 
 commit 9e46cd69864c0b6e515dd8f5de76ef410b4b6701
@@ -369,9 +403,9 @@ Date:   2026-11-21 10:23:17 +0900
  .../kit/.agents/skills/worklog-writer/SKILL.md     |  54 +++
  .../kit/.agents/workflows/end-session.md           |  13 +
  .../kit/.agents/workflows/start-session.md         |  13 +
- lua_tuto/mvc/skill_agent/강사노트.md               |  86 +++++
- lua_tuto/mvc/skill_agent/작성_가이드.md            | 381 +++++++++++++++++++++
- lua_tuto/mvc/skill_agent/프롬프트_예시집.md        | 286 ++++++++++++++++
+ ...260\225\354\202\254\353\205\270\355\212\270.md" |  86 +++++
+ ...04\261_\352\260\200\354\235\264\353\223\234.md" | 381 +++++++++++++++++++++
+ ...12\270_\354\230\210\354\213\234\354\247\221.md" | 286 ++++++++++++++++
  32 files changed, 1615 insertions(+), 8 deletions(-)
 
 commit d92dc883d26ed84b7ebe356dfc7cd3a0bd7128e3
@@ -380,8 +414,8 @@ Date:   2026-11-21 09:41:24 +0900
 
     report.md 작성가이드
 
- .../basics/06_dungeon_퀴즈_REPORT_작성가이드.md    | 130 +++++++++++++++++++++
- .../mvc/basics/06_dungeon_퀴즈_REPORT_템플릿.md    |  58 +++++++++
+ ...204\261\352\260\200\354\235\264\353\223\234.md" | 130 +++++++++++++++++++++
+ ...REPORT_\355\205\234\355\224\214\353\246\277.md" |  58 +++++++++
  2 files changed, 188 insertions(+)
 
 commit c421a0214369f8cd6b3bb9b0fad5edc74e3c49e7
@@ -550,7 +584,7 @@ Date:   2026-11-03 07:47:12 +0900
     updated mvc
 
  lua_tuto/README.md                                 |   1 +
- lua_tuto/mvc/7주_MVC_아키텍처_집중_학습계획.md     | 103 ++---
+ ...225\231\354\212\265\352\263\204\355\232\215.md" | 103 ++---
  .../mvc/basics/01_counter/counter_controller.lua   |  36 ++
  lua_tuto/mvc/basics/01_counter/counter_model.lua   |  36 ++
  lua_tuto/mvc/basics/01_counter/counter_view.lua    |  20 +
@@ -601,8 +635,8 @@ Date:   2026-11-03 07:47:12 +0900
  lua_tuto/mvc/basics/tests/mvc_basics_test.lua      | 205 ++++++++++
  lua_tuto/mvc/week02/README.md                      |  54 ++-
  .../mvc/week02/examples/monolith_pain_template.md  |  23 ++
- lua_tuto/mvc/week02/강사노트.md                    |  44 ++
- lua_tuto/mvc/week02/번짐_분석_완성본.md            |  12 +-
+ ...260\225\354\202\254\353\205\270\355\212\270.md" |  44 ++
+ ...04\235_\354\231\204\354\204\261\353\263\270.md" |  12 +-
  lua_tuto/mvc/week03/README.md                      | 219 +++++++---
  lua_tuto/mvc/week03/examples/models/GameModel.lua  |  20 +-
  .../mvc/week03/examples/starter/BulletModel.lua    |  35 ++
@@ -614,7 +648,7 @@ Date:   2026-11-03 07:47:12 +0900
  .../mvc/week03/examples/tests/decoupling_check.lua |  33 +-
  lua_tuto/mvc/week03/examples/tests/model_test.lua  | 180 +++++++--
  lua_tuto/mvc/week03/examples/tests/simulate.lua    |  94 +++++
- lua_tuto/mvc/week03/강사노트.md                    |  61 +++
+ ...260\225\354\202\254\353\205\270\355\212\270.md" |  61 +++
  lua_tuto/mvc/week04/README.md                      | 326 +++++++++++++++
  lua_tuto/mvc/week04/examples/galaga_mvc/conf.lua   |  10 +
  .../galaga_mvc/controllers/InputController.lua     |  66 +++
@@ -670,7 +704,7 @@ Date:   2026-11-03 07:47:12 +0900
  .../mvc/week04/examples/tests/integration_test.lua | 111 +++++
  lua_tuto/mvc/week04/examples/tests/layer_check.lua |  84 ++++
  lua_tuto/mvc/week04/examples/tests/view_test.lua   | 127 ++++++
- lua_tuto/mvc/week04/강사노트.md                    |  79 ++++
+ ...260\225\354\202\254\353\205\270\355\212\270.md" |  79 ++++
  lua_tuto/mvc/week05/README.md                      | 359 +++++++++++++++++
  .../mvc/week05/examples/galaga_states/conf.lua     |  10 +
  .../galaga_states/controllers/InputController.lua  |  51 +++
@@ -733,7 +767,7 @@ Date:   2026-11-03 07:47:12 +0900
  lua_tuto/mvc/week05/examples/tests/layer_check.lua |  90 +++++
  lua_tuto/mvc/week05/examples/tests/phase_test.lua  | 152 +++++++
  lua_tuto/mvc/week05/examples/tests/scene_test.lua  | 239 +++++++++++
- lua_tuto/mvc/week05/강사노트.md                    |  94 +++++
+ ...260\225\354\202\254\353\205\270\355\212\270.md" |  94 +++++
  lua_tuto/mvc/week06/README.md                      | 448 +++++++++++++++++++++
  .../mvc/week06/examples/galaga_replay/conf.lua     |  10 +
  .../galaga_replay/controllers/InputController.lua  |  51 +++
@@ -830,10 +864,10 @@ Date:   2026-11-03 07:47:12 +0900
  lua_tuto/mvc/week06/examples/tests/layer_check.lua | 113 ++++++
  .../mvc/week06/examples/tests/reducer_test.lua     | 197 +++++++++
  lua_tuto/mvc/week06/examples/tests/replay_test.lua | 156 +++++++
- lua_tuto/mvc/week06/강사노트.md                    | 107 +++++
+ ...260\225\354\202\254\353\205\270\355\212\270.md" | 107 +++++
  lua_tuto/mvc/week07/README.md                      | 390 ++++++++++++++++++
- .../adr/ADR-000-예시-리플레이-규칙-버전.md         |  36 ++
- lua_tuto/mvc/week07/examples/adr/ADR-템플릿.md     |  33 ++
+ ...67\234\354\271\231-\353\262\204\354\240\204.md" |  36 ++
+ .../ADR-\355\205\234\355\224\214\353\246\277.md"   |  33 ++
  lua_tuto/mvc/week07/examples/galaga_final/conf.lua |  11 +
  .../galaga_final/controllers/InputController.lua   |  51 +++
  .../galaga_final/controllers/InputRecorder.lua     |  55 +++
@@ -910,7 +944,7 @@ Date:   2026-11-03 07:47:12 +0900
  lua_tuto/mvc/week07/examples/tests/run_all.lua     |  43 ++
  lua_tuto/mvc/week07/examples/tests/scene_test.lua  | 239 +++++++++++
  lua_tuto/mvc/week07/examples/tests/view_test.lua   | 127 ++++++
- lua_tuto/mvc/week07/강사노트.md                    |  98 +++++
+ ...260\225\354\202\254\353\205\270\355\212\270.md" |  98 +++++
  362 files changed, 22078 insertions(+), 160 deletions(-)
 
 commit 0774d5ab82b22ccaf36bfc4f4f1c1736f74e2c79
@@ -979,7 +1013,7 @@ Date:   2026-10-17 09:33:45 +0900
     mvc added
 
  .../design_patterns/behavioral/visitor/README.md   |  72 ++++
- lua_tuto/mvc/7주_MVC_아키텍처_집중_학습계획.md     | 186 +++++++++
+ ...225\231\354\212\265\352\263\204\355\232\215.md" | 186 +++++++++
  lua_tuto/mvc/week01/README.md                      | 223 +++++++++++
  lua_tuto/mvc/week01/examples/01_class_demo.lua     |  33 ++
  .../mvc/week01/examples/02_fixed_timestep_demo.lua |  57 +++
@@ -995,7 +1029,7 @@ Date:   2026-10-17 09:33:45 +0900
  .../week02/examples/galaga_monolith_full/conf.lua  |  10 +
  .../week02/examples/galaga_monolith_full/main.lua  | 418 +++++++++++++++++++++
  .../mvc/week02/examples/monolith_pain_template.md  |  47 +++
- lua_tuto/mvc/week02/번짐_분석_완성본.md            | 100 +++++
+ ...04\235_\354\231\204\354\204\261\353\263\270.md" | 100 +++++
  lua_tuto/mvc/week03/README.md                      | 261 +++++++++++++
  .../mvc/week03/examples/models/BulletModel.lua     |  38 ++
  lua_tuto/mvc/week03/examples/models/EnemyModel.lua |  28 ++
@@ -1013,8 +1047,8 @@ Date:   2026-10-10 10:42:16 +0900
 
     design pattern quiz
 
- .../assignments/연습_패턴찾기_문제.md              | 201 +++++++++++++++++++++
- .../assignments/퀴즈_언제어떤패턴.md               | 101 +++++++++++
+ ...60\276\352\270\260_\353\254\270\354\240\234.md" | 201 +++++++++++++++++++++
+ ...226\264\353\226\244\355\214\250\355\204\264.md" | 101 +++++++++++
  2 files changed, 302 insertions(+)
 
 commit 51186529208b1a8b19129d1c96f002670021e2a4
@@ -1710,8 +1744,8 @@ Date:   2026-06-06 10:36:21 +0900
 
     과제 공지
 
- 공지_게임알고리즘_기말과제_바이브코딩.md   | 130 +++++++++++++++++++++++++++++
- 공지_게임최적화기법_기말과제_바이브코딩.md | 124 +++++++++++++++++++++++++++
+ ...235\264\353\270\214\354\275\224\353\224\251.md" | 130 +++++++++++++++++++++
+ ...235\264\353\270\214\354\275\224\353\224\251.md" | 124 ++++++++++++++++++++
  2 files changed, 254 insertions(+)
 
 commit 0ccaedc4bde86d6cdd1809fd5a5bbc790856c2fa
