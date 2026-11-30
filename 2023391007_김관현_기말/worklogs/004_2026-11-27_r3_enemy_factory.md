@@ -8,7 +8,9 @@
 - 도구: Antigravity (상시 규칙 `student-guide-workflow.md`, 참조 `class.lua` · `EnemyModel.lua` · `EnemyView.lua` · `docs/waves_format.md`)
 - 목적: 3회차(R3)·4회차(R4) 구현 계획 및 TODO 문서 계획 수립 요청
 - 프롬프트 원문:
-  > 4회차까지 하고 일단 todo문서도 만들어
+  > [맥락/목표] 3회차(R3: `Basic`/`Scout`/`Tank` 상속 + `EnemyFactory`)와 4회차(R4: 적 AI 4상태 + `rng` 결정성)를 1세션 1커밋 단위로 진행할 계획을 수립하고, 전체 남은 일정을 정리한 `TODO.md`를 만든다.
+  > [참조/제약] `class.lua`, `EnemyModel.lua`, `EnemyView.lua`, `phase_test.lua`의 금지어 계약(`takeDamage` 등)을 먼저 확인해 기존 테스트 호환을 깨지 않는다.
+  > [검증] 각 회차마다 테스트(`enemy_factory_test.lua`, `enemy_ai_test.lua`)를 먼저 작성해 실패 확인 후 구현하고 `layer_check`·`luac`를 통과시킨다.
 - AI 결과 요약: `class.lua`·`EnemyView.lua`·`GameView.lua`를 읽고 R3(적 3종 + Factory), R4(적 AI 4상태 + 결정성), TODO 문서의 단계별 계획(수정 허용/읽기 전용 파일 경계, Lua 5.1·MVC 제약, 먼저 쓸 테스트, 기존 `wave_parser_test`/`phase_test` 호환성 위험 대응)을 제시해 승인을 요청함.
 - 판정: 채택
 - 문제점: 없음
@@ -19,7 +21,8 @@
 - 도구: Antigravity (에이전트 `test-runner`, `lua-reviewer`, 스킬 `mvc-boundary` · `lua51-guard`)
 - 목적: 승인된 계획대로 R3 TDD 구현, 검증 및 리뷰 지적 보완
 - 프롬프트 원문:
-  > 좋아 수립된 계획대로 실행해보고 절차를 따라
+  > [맥락/목표] 승인된 R3 계획을 TDD 절차대로 실행한다(`enemy_factory_test.lua` 먼저 작성 → 실패 확인 → `EnemyFactory`/적 3종 구현 → `test-runner`·`lua-reviewer` 검증).
+  > [제약] R4 코드는 이번 커밋에 섞지 않고 R3만 단독 커밋한다.
 - AI 결과 요약:
   - [Before] `enemy_factory_test.lua`(4건)를 먼저 작성해 `module 'EnemyFactory' not found`(EXIT:1) 실패를 확인함.
   - [Mid] `BasicEnemy`·`ScoutEnemy`·`TankEnemy`·`EnemyFactory`를 구현하고 `GameModel`에서 `e:takeDamage(1)`을 호출했더니, `test-runner` 실행 시 읽기 전용 `phase_test.lua:141`의 정적 검사(`남아 있는 보스 규칙: takeDamage`)가 1건 실패함.

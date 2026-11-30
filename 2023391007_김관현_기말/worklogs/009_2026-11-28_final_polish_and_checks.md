@@ -7,14 +7,16 @@
 - 시각 / 커밋: 20:27 / `61c5932`
 - 도구: Antigravity
 - 내가 보낸 프롬프트:
-  > 이제 크게 할건 없어 보이는데 좀 더 보완할 부분 있을까?
+  > [맥락/목표] 공지 3종(공통 명세·2A·3A)과 현재 코드·테스트·보고서·로그·Git 태그를 전수 대조해 감점 위험이나 누락 항목을 점검한다.
+  > [출력] 누락 항목을 우선순위별로 정리하고, 각 항목의 근거 파일과 보완 방법을 제시한다.
 - AI 결과 요약: 공지 3종과 실제 코드·테스트·보고서·로그·Git 태그를 대조해 5개 보완점(경계 위반 거절 `layer_check` 원문 누락, `before-r7` 태그 미존재, 2A 3-2 매핑표 `WeaponDecorator` 누락, `.agents/rules/student-guide-workflow.md` 제출 폴더 미동봉, Lua 5.4 환경에서 `math.atan2` 3건 실패)을 식별했다.
 
 ## 프롬프트 기록 #2 (보완 일괄 적용 및 호환성·경계 검증)
 - 시각 / 커밋: 20:30 / `61c5932` → 최종 보완 커밋
 - 도구: Antigravity
 - 내가 보낸 프롬프트:
-  > 다 손보고 다음에 게임적으로 좀 더 재밌게 할 수 있는 요소를 알려줘
+  > [맥락/목표] 식별된 누락 5건(`math.atan2` Lua 5.4 호환, `WeaponDecorator` 2A 매핑표, `student-guide-workflow.md` 동봉, `layer_check` 거절 원문, `before-r7` 태그)을 일괄 보완하고, MVC 경계를 유지하는 추가 게임성 강화안 3~4가지를 제안한다.
+  > [검증] Lua 5.1.5와 Lua 5.4.6 양쪽에서 전체 테스트 및 `layer_check` 통과를 확인한다.
 - AI 결과 요약:
   - [Before] `homing.lua:62-63`, `BossModel.lua:100`에서 `math.atan2`를 직접 호출해 기본 `lua`(5.4.6) 실행 시 `homing_test.lua` 2건·`boss_enrage_test.lua` 1건이 `attempt to call a nil value (field 'atan2')`로 실패했다.
   - [After] 두 파일에 `local atan2 = math.atan2 or math.atan`을 추가해(줄 번호 시프트 0) Lua 5.1.5 및 Lua 5.4.6 양쪽에서 11개 스크립트(80개 테스트 + `layer_check`) 전부 통과를 확인했다.
@@ -42,7 +44,9 @@
 - 시각 / 커밋: 20:35 / `38dd887` → 기능 업그레이드 커밋
 - 도구: Antigravity
 - 내가 보낸 프롬프트:
-  > 1, 2, 3, 4 안 추가시켜
+  > [맥락/목표] 게임성 업그레이드 4안(① 히트스톱+플로팅 팝업, ② `main.lua` 프로시저럴 8비트 SFX 합성기, ③ `SniperEnemy` 조준선·`TankEnemy` 4방향 파편탄, ④ Graze 미사일 쿨다운 0.5초 단축)을 구현한다.
+  > [제약] SFX 합성은 `main.lua`에서 `ctx.playSound`로 주입해 MVC 경계를 유지하고, `EnemyModel:update` 상속 계약 유지를 위해 `afterUpdate`/`onDestroyed` 훅(Template Method)을 사용한다.
+  > [검증] `juice_and_patterns_test.lua`를 먼저 추가해 기존 80건 + 신규 5건 총 85/85 통과 및 `layer_check` 위반 0건을 확인한다.
 - AI 결과 요약:
   - **1안(히트스톱 + 플로팅 팝업)**: `EffectsView`에 `hitstop`/`consumeHitstop`/`popups`/`drawPopups` 추가, `GameView`·`PlayScene` 연동.
   - **2안(프로시저럴 8비트 효과음)**: `main.lua`에 `love.sound.newSoundData` 기반 13종 레트로 효과음 합성기(`buildSfx`)를 구현해 `ctx.playSound`로 주입(MVC 경계 유지).

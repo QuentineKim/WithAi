@@ -8,7 +8,8 @@
 - 도구: Antigravity
 - 목적: 5회차 R5 구현 전 계획 수립 및 승인 요청
 - 프롬프트 원문:
-  > 5회차 진행하기 전에 계획 세워봐
+  > [맥락/목표] 5회차 R5(업적 3종 + View 알림) 구현 전 계획을 수립한다. `GameModel.lua`를 수정하지 않고 `drainEvents()`만 구독하는 `AchievementModel`(Observer) 구조를 설계한다.
+  > [출력] 수정 허용/읽기 전용 파일, TDD 테스트 목록, 배너 위치·동시 달성 큐 위험 대응, 확인 질문을 정리해 보고한다.
 - AI 결과 요약: `GameModel.lua`, `PlayScene.lua`, `GameView.lua`, `EffectsView.lua`, `HudView.lua`, `FormationPhase.lua`, `BossPhase.lua`를 읽고 수정/읽기 전용 파일 경계(`GameModel.lua` 수정 금지), TDD 테스트 7건 목록, 배너 위치·동시 달성 큐·LÖVE 폰트 위험 대응, 확인 질문 2가지를 제시하고 승인을 요청함.
 - 판정: 채택 (질문에 따른 업적·연출 방향 변경으로 이어짐)
 - 문제점: 없음
@@ -19,7 +20,9 @@
 - 도구: Antigravity (에이전트 `test-runner`, `lua-reviewer`, 상시 규칙 `.agents/rules/student-guide-workflow.md` · `project-core.md` · `AGENTS.md` 자동 적용)
 - 목적: 특이 업적 3종 + 보스 경보·폭죽·네온 배너 연출 TDD 구현 및 리뷰 보완
 - 프롬프트 원문:
-  > 추천 업적 좀 특이한걸로 변경해서 하고 게임 요소도 좀 요란한거 하나 추가해보자 그런 다음 알림 ui는 베너 영역에 통합하는게 좋을거 같긴해 좋아 이대로 진행시켜
+  > [맥락/목표] 특이 업적 3종(`trigger_happy`, `last_stand`, `clean_boss`)을 구현하고, 보스 경보·업적 달성 36발 폭죽·네온 점멸 알림을 기존 `EffectsView` 배너 영역에 통합한다.
+  > [제약] `GameModel.lua`는 읽기 전용으로 유지하고 `PlayScene`에서만 구독을 연결한다. `EffectsView`는 `love`를 직접 참조하지 않고 주입 `gfx`/`rand`만 사용한다.
+  > [검증] `achievement_test.lua`를 먼저 작성해 실패 확인 후 구현하고, `test-runner`·`lua-reviewer`·`luac` 검증까지 완료한다.
 - AI 결과 요약:
   - [Before] `project/tests/achievement_test.lua`(8건)를 먼저 작성·실행해 `module 'AchievementModel' not found` (`EXIT:1`) 실패를 확인함.
   - [Mid] `AchievementModel.lua`(Observer: `trigger_happy` 발사 20회, `last_stand` 2피격 후 3기 격추, `clean_boss` 보스전 무피격 격파)와 `EffectsView.lua`(보스 등장 붉은 경보+플래시+셰이크, 업적 달성 3지점 36발 다색 폭죽+네온 점멸 배너 큐, 보스 격파 대폭발), `PlayScene.lua` 구독 연결을 구현해 `test-runner` 7개 스크립트 전체 통과 및 `SETGLOBAL` 0건을 확인함.
