@@ -1,3 +1,43 @@
+﻿commit ca8a0fffbc67c936628073f72668980b905db3d5
+Author: QuentineKim <153470865+QuentineKim@users.noreply.github.com>
+Date:   2026-11-30 16:00:59 +0900
+
+    docs: add prompt comparison, finalize retrospective, and clean up TODO.md
+
+ .../TODO.md"                                       |  73 --------
+ .../docs/prompt_comparison.md"                     | 203 +++++++++++++++++++++
+ .../worklogs/001_2026-11-21_baseline_r1.md"        |   2 +-
+ .../worklogs/002_2026-11-21_r1_review_fix.md"      |   9 +-
+ .../worklogs/003_2026-11-26_r2_wave_parser.md"     |   3 +-
+ .../worklogs/004_2026-11-27_r3_enemy_factory.md"   |   7 +-
+ .../worklogs/005_2026-11-27_r4_enemy_ai.md"        |   4 +-
+ .../worklogs/006_2026-11-28_r5_achievements.md"    |   7 +-
+ .../007_2026-11-28_r6_and_gameplay_upgrade.md"     |  10 +-
+ .../009_2026-11-28_final_polish_and_checks.md"     |  10 +-
+ .../worklogs/999_retrospective.md"                 |  14 +-
+ 11 files changed, 245 insertions(+), 97 deletions(-)
+
+commit 12c9e7e5b2aeeb14ca0166624a6f6f562b7ca907
+Author: QuentineKim <153470865+QuentineKim@users.noreply.github.com>
+Date:   2026-11-30 15:21:56 +0900
+
+    LÖVE 11.5 최종 실기 확인 기록
+    
+    전체 플레이 흐름과 최종 테스트 완료 상태를 TODO 및 작업 로그에 반영하고, 남은 작업을 압축 제출로 갱신합니다.
+
+ .../TODO.md"                                                      | 8 ++++----
+ .../worklogs/009_2026-11-28_final_polish_and_checks.md"           | 5 +++--
+ 2 files changed, 7 insertions(+), 6 deletions(-)
+
+commit 94c08e87c9494bda0015d3198e512a47379d3742
+Author: QuentineKim <dkqltmxk1@gmail.com>
+Date:   2026-11-28 20:41:34 +0900
+
+    docs: refresh git_log.txt after gameplay upgrades
+
+ .../docs/git_log.txt"                              | 28 +++++++++++++++++++---
+ 1 file changed, 25 insertions(+), 3 deletions(-)
+
 commit 00b2b80df778e8bbaba1b476637ed6ae2efdea0d
 Author: QuentineKim <dkqltmxk1@gmail.com>
 Date:   2026-11-28 20:41:33 +0900
