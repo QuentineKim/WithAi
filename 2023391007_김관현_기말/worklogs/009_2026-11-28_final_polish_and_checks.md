@@ -57,7 +57,8 @@
   - Lua 5.4.6 (`lua`): **12/12 스크립트 통과 (실패 0)**
 - `luac` 비전역 검사: **전역 쓰기 0건**
 - `git tag -l`: `before-r7` (`7f11e8b`) 확인
+- LÖVE 11.5 실기 실행 확인 (2026-11-30): 8비트 효과음·조준선·팝업·파편탄 포함 전체 게임플레이 정상 동작 확인 완료
 
 ## 다음 세션을 위한 인계 메모
-1) 완료: `math.atan2` 버전 호환 수정, `WeaponDecorator` 2A 매핑표 반영, `docs/student-guide-workflow.md` 동봉, `layer_check` 경계 위반 거절 원문 기록, `before-r7` 태그 복원, 게임성 업그레이드 1~4안 구현 및 보고서 줄 번호 동기화, `docs/git_log.txt` 갱신.
-2) 남은 작업: LÖVE 11.5에서 8비트 효과음·조준선·팝업·파편탄 실기 최종 확인 후 압축 제출(`TODO.md` 제외 권장).
+1) 완료: `math.atan2` 버전 호환 수정, `WeaponDecorator` 2A 매핑표 반영, `docs/student-guide-workflow.md` 동봉, `layer_check` 경계 위반 거절 원문 기록, `before-r7` 태그 복원, 게임성 업그레이드 1~4안 구현 및 보고서 줄 번호 동기화, `docs/git_log.txt` 갱신, LÖVE 11.5 실기 최종 확인 완료.
+2) 남은 작업: `2023391007_김관현_기말.zip` 압축 및 두 과목 게시판 제출(`TODO.md` 제외 권장).
